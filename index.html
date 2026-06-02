@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App — Esperanza Reyna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- FONDO ANIMADO -->
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <main class="container">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <span class="app-tag">weather app</span>
+      <a href="https://esperanzareyna305.github.io" class="back-link">← portafolio</a>
+    </header>
+
+    <!-- BUSCADOR -->
+    <section class="search-section">
+      <h1 class="app-title">¿Cómo está<br><em>el clima hoy?</em></h1>
+      <div class="search-box">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Escribe una ciudad..."
+          autocomplete="off"
+        />
+        <button id="search-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+      <div id="error-msg" class="error-msg hidden">Ciudad no encontrada. Intenta de nuevo.</div>
+    </section>
+
+    <!-- RESULTADO -->
+    <section id="weather-result" class="weather-result hidden">
+
+      <!-- CARD PRINCIPAL -->
+      <div class="weather-card main-card">
+        <div class="card-top">
+          <div class="location-info">
+            <h2 id="city-name">—</h2>
+            <p id="country-name">—</p>
+          </div>
+          <div class="weather-icon-wrap">
+            <img id="weather-icon" src="" alt="clima">
+          </div>
+        </div>
+
+        <div class="temp-display">
+          <span id="temp-value">—</span>
+          <span class="temp-unit">°C</span>
+        </div>
+
+        <p id="weather-desc" class="weather-desc">—</p>
+
+        <div class="feels-row">
+          <span>Sensación térmica</span>
+          <span id="feels-like">— °C</span>
+        </div>
+      </div>
+
+      <!-- GRID DE DATOS -->
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon">💧</div>
+          <div class="stat-info">
+            <span class="stat-label">Humedad</span>
+            <span class="stat-value" id="humidity">—</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">💨</div>
+          <div class="stat-info">
+            <span class="stat-label">Viento</span>
+            <span class="stat-value" id="wind">—</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-info">
+            <span class="stat-label">Visibilidad</span>
+            <span class="stat-value" id="visibility">—</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🌡️</div>
+          <div class="stat-info">
+            <span class="stat-label">Presión</span>
+            <span class="stat-value" id="pressure">—</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🌅</div>
+          <div class="stat-info">
+            <span class="stat-label">Amanecer</span>
+            <span class="stat-value" id="sunrise">—</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🌇</div>
+          <div class="stat-info">
+            <span class="stat-label">Atardecer</span>
+            <span class="stat-value" id="sunset">—</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- LOADING -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Buscando clima...</p>
+    </div>
+
+    <!-- CIUDADES RÁPIDAS -->
+    <div class="quick-cities">
+      <span class="quick-label">Ciudades rápidas →</span>
+      <button class="quick-btn" data-city="Ciudad de México">CDMX</button>
+      <button class="quick-btn" data-city="Monterrey">MTY</button>
+      <button class="quick-btn" data-city="Guadalajara">GDL</button>
+      <button class="quick-btn" data-city="New York">NYC</button>
+      <button class="quick-btn" data-city="Tokyo">TKY</button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <p>Hecho con ❤️ por <a href="https://esperanzareyna305.github.io" target="_blank">Esperanza Reyna</a> · OpenWeather API</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
